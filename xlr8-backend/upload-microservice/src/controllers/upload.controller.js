@@ -61,9 +61,8 @@ export const publishDoc = asyncHandler(async (req, res) => {
     }));
     // console.log(process.env.GEMINI_API_KEY);
     const embeddings = new GoogleGenerativeAIEmbeddings({
-        apiKey: process.env.GEMINI_API_KEY,
-        model: "gemini-embedding-001",
-        config: { outputDimensionality: 768 },
+        apiKey: process.process?.env?.GEMINI_API_KEY || process.env.GEMINI_API_KEY,
+        model: "models/gemini-embedding-001",
     });
 //     const test = await embeddings.embedQuery("hello world");
 // console.log("Embedding length:", test.length);

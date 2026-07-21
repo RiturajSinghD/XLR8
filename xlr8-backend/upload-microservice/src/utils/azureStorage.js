@@ -13,9 +13,7 @@ const getContainerClient = async () => {
     const containerName = process.env.AZURE_STORAGE_CONTAINER_NAME || "uploads";
     const containerClient = blobServiceClient.getContainerClient(containerName);
 
-    await containerClient.createIfNotExists({
-        access: 'blob'
-    });
+    await containerClient.createIfNotExists();
 
     return containerClient;
 };

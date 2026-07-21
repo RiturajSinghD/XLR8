@@ -9,10 +9,10 @@ export const initpostgre = async ()=>{
 
         try {
             await client.query(`
-                ALTER TABLE document_chunks ALTER COLUMN embedding TYPE vector(768);
+                ALTER TABLE document_chunks ALTER COLUMN embedding TYPE vector(3072);
             `);
         } catch (alterErr) {
-            console.log("Vector dimension mismatch detected in document_chunks table. Recreating table with 768 dimensions...");
+            console.log("Recreating document_chunks table with 3072 dimensions matching Gemini models/gemini-embedding-001...");
             await client.query(`DROP TABLE IF EXISTS document_chunks CASCADE;`);
         }
 
@@ -22,15 +22,14 @@ export const initpostgre = async ()=>{
             CREATE TABLE IF NOT EXISTS document_chunks(
                 id UUID PRIMARY KEY,
                 content TEXT,
-                embedding VECTOR(768) NOT NULL,
+                embedding VECTOR(3072) NOT NULL,
                 metadata JSONB,
                 created_at TIMESTAMP DEFAULT NOW()
             );
         `);
 
         await client.query(`
-            CREATE INDEX IF NOT EXISTS document_chunks_embeddings_idx ON document_chunks
-            USING hnsw (embedding vector_cosine_ops);
+            DROP INDEX IF EXISTS document_chunks_embeddings_idx;
         `);
 
         await client.query(`
@@ -38,7 +37,7 @@ export const initpostgre = async ()=>{
         `);
         
         await client.query('COMMIT');
-        console.log("※※ PostgreSQL Vector DB Initialized successfully ※※");
+        console.log("※※ PostgreSQL Vector DB Initialized successfully (3072 dimensions) ※※");
     } catch (error) {
         await client.query('ROLLBACK').catch(() => {});
         console.error("Error in initializing postgres :" , error);

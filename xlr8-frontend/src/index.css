@@ -1,0 +1,111 @@
+/* ===== XLR8 design tokens ===== */
+:root {
+  /* surfaces */
+  --bg: #0e0f14;
+  --bg-elevated: #14161d;
+  --surface: #191b24;
+  --surface-hover: #20222c;
+  --border: #262935;
+  --border-soft: #1e202a;
+
+  /* text */
+  --text-primary: #eef0f5;
+  --text-secondary: #a7abbd;
+  --text-muted: #6d7180;
+
+  /* accent — "acceleration" amber against deep ink */
+  --accent: #ff8a34;
+  --accent-strong: #ff6b1a;
+  --accent-soft: rgba(255, 138, 52, 0.12);
+  --accent-text: #ffb066;
+
+  /* secondary accent for links/info */
+  --info: #6e8bff;
+
+  /* status */
+  --danger: #ff5c5c;
+  --danger-soft: rgba(255, 92, 92, 0.12);
+  --success: #3ddc84;
+
+  /* type */
+  --font-display: "Sora", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* shape */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-lift: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+}
+
+input,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+/* thin, unobtrusive scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

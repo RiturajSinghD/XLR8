@@ -10,8 +10,7 @@ import { GoogleGenAI } from "@google/genai";
 
 const embeddings = new GoogleGenerativeAIEmbeddings({
     apiKey: process.env.GEMINI_API_KEY,
-    model: "gemini-embedding-001",
-    config: { outputDimensionality: 768 },
+    model: "models/gemini-embedding-001",
 });
 
 let vectorStore;
@@ -186,16 +185,22 @@ export const askChat = asyncHandler(async (req, res) => {
         content: m.content
     }));
 
-    const systemPrompt = `
-    You are a helpful AI assistant.
+    const systemPrompt = context ? `
+    You are XLR8 AI, an intelligent, professional AI assistant.
 
-    STRICT RULES:
-    - Answer ONLY from the provided context
-    - If the answer is not in the context, say: "I don't know based on the provided data"
-    - Do NOT make up information
-
-    Context:
+    Retrieved Knowledge Base Context:
     ${context}
+
+    Tone & Formatting Instructions:
+    - Answer directly, naturally, and concisely.
+    - Do NOT start your response with meta-phrases like "According to the provided document" or "Based on the text". State the facts directly.
+    - Use clean markdown formatting for emphasis, lists, and code blocks.
+    ` : `
+    You are XLR8 AI, an intelligent, professional AI assistant.
+
+    Instructions:
+    - Answer the question directly, naturally, and helpfully.
+    - Use clean markdown formatting for emphasis, lists, and code blocks.
     `;
 
     const MAX_HISTORY = 6;
@@ -221,8 +226,10 @@ export const askChat = asyncHandler(async (req, res) => {
         apiKey: process.env.GEMINI_API_KEY
     });
 
+    const modelName = req.body.model || "gemini-flash-latest";
+
     const result = await genAI.models.generateContentStream({
-        model: "gemini-2.5-flash",
+        model: modelName,
         contents
     });
 
