@@ -1,6 +1,5 @@
 # XLR8 — Enterprise AI-Powered RAG Microservices Platform
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Node.js](https://img.shields.io/badge/Node.js-v22.x-green.svg)](https://nodejs.org/)
 [![React](https://img.shields.io/badge/React-v18.x-61DAFB.svg)](https://react.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4.x-38BDF8.svg)](https://tailwindcss.com/)
@@ -280,13 +279,3 @@ All requests pass through the API Gateway at `http://localhost:3000`.
 - `GET /message/:chatId` — Fetch message history for a conversation.
 
 ---
-
-## 🛡️ License
-
-Distributed under the MIT License. See `LICENSE` for more information.
-
----
-
-<p align="center">
-  Crafted with ❤️ by the XLR8 Engineering Team.
-</p>
